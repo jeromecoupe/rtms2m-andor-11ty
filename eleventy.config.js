@@ -1,4 +1,9 @@
 export default function (eleventyConfig) {
+  // Collections
+  eleventyConfig.addCollection("characters", function (collection) {
+    return collection.getFilteredByGlob("./src/characters/*.md");
+  });
+
   // avoid processing files with 11ty
   eleventyConfig.ignores.add("./src/assets/**/*");
   // avoid watching files for change with 11ty dev server
@@ -18,11 +23,6 @@ export default function (eleventyConfig) {
   // watch compiled CSS and JS for change and reload browser
   eleventyConfig.setServerOptions({
     watch: ["./dist/assets/css/**/*.css", "./dist/assets/js/**/*.js"],
-  });
-
-  // Characters Collections
-  eleventyConfig.addCollection("characters", function (collection) {
-    return collection.getFilteredByGlob("./src/characters/*.md");
   });
 }
 

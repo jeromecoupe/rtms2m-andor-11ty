@@ -1,0 +1,24 @@
+{% macro character(params) %}
+  {% set characterImg = "assets/img/characters/" ~ params.img %}
+
+  <article class="character">
+    <a
+      class="character-link"
+      href="{{ params.link }}">
+      <div class="character-media">
+        <img
+          src="{{ characterImg }}"
+          class="character-img fluidimg"
+          alt=""
+          width="600"
+          height="600"
+          loading="lazy"
+          decosing="async" />
+      </div>
+      <div class="character-info">
+        <h3 class="character-name">{{ params.name }} {{ params.surname }}</h3>
+        <p class="character-cast">{{ params.actor }}</p>
+      </div>
+    </a>
+  </article>
+{% endmacro %}

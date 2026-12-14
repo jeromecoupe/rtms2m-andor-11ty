@@ -1,3 +1,6 @@
+{# Avec Nunjucks il faut appeller une macro (pas comme un include dans Twig) #}
+{% from "macros/character.njk" import character %}
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -286,28 +289,19 @@
 
           {% for item in collections.characters %}
             {% if loop.first %}<ul class="grid grid-2cols-sm grid-3cols-md grid-4cols-lg">{% endif %}
-              
+
               <li>
-                <article class="character">
-                  <a
-                    class="character-link"
-                    href="{{ item.data.link }}">
-                    <div class="character-media">
-                      <img
-                        src="assets/img/characters/{{ item.data.img }}"
-                        class="character-img fluidimg"
-                        alt=""
-                        width="600"
-                        height="600"
-                        loading="lazy"
-                        decosing="async" />
-                    </div>
-                    <div class="character-info">
-                      <h3 class="character-name">{{ item.data.name }} {{ item.data.surname }}</h3>
-                      <p class="character-cast">{{ item.data.actor }}</p>
-                    </div>
-                  </a>
-                </article>
+                {# 
+                # Use imported macro and pass it an object
+                # We get the object as "params" in our macro and display it.
+                #}
+                {{ character({ 
+                  img: item.data.img,
+                  name: item.data.name,
+                  surname: item.data.surname,
+                  actor: item.data.actor,
+                  link: item.data.link
+                }) }}
               </li>
             
             {% if loop.last %}</ul>{% endif %}
