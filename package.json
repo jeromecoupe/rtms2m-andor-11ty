@@ -31,20 +31,20 @@
     "js:prod": "npm run js:dev -- --minify",
     "watch:css": "onchange \"./src/assets/css/**/*.css\" -- npm run css:dev",
     "watch:js": "onchange \"./src/assets/js/**/*.js\" -- npm run js:dev",
-    "predev": "npm run build",
     "build": "npm run clear && concurrently \"npm run eleventy\" \"npm run css:prod\" \"npm run js:prod\"",
     "dev": "concurrently \"npm run serve\" \"npm run watch:css\" \"npm run watch:js\""
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
-    "concurrently": "^10.0.7",
+    "concurrently": "^10.1.0",
     "esbuild": "^0.28.2",
     "lightningcss-cli": "^1.33.0",
     "onchange": "^7.1.0",
-    "rimraf": "^6.1.4"
+    "rimraf": "^6.1.5"
   },
   "allowScripts": {
     "fsevents@2.3.3": true,
-    "lightningcss-cli@1.33.0": true
+    "lightningcss-cli@1.33.0": true,
+    "esbuild@0.28.2": true
   }
 }
