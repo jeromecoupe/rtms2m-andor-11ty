@@ -17,3 +17,8 @@ We use:
 
 instead of
 `lightningcss --bundle --minify \"./src/assets/css/styles.css\" -o \"./dist/assets/css/styles.css\"`
+
+## Eleventy
+
+- [] Create a collection for characters, add image and relevant fields.
+- [] Add a .11ty.js data file for characters to handle common fields / characteristics
