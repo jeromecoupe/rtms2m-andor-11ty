@@ -285,16 +285,36 @@
           <h2 class="title3">Favourite characters</h2>
 
           {% for item in collections.characters %}
-            <article>
-
-              <h2>{{ item.data.name }} {{ item.data.surname }}</h2>
-              <p>{{ item.data.actor }}</p>
-              <p><a href="{{ item.data.link }}">Wiki link</a></p>
-
-            </article>
+            {% if loop.first %}<ul class="grid grid-2cols-sm grid-3cols-md grid-4cols-lg">{% endif %}
+              
+              <li>
+                <article class="character">
+                  <a
+                    class="character-link"
+                    href="{{ item.data.link }}">
+                    <div class="character-media">
+                      <img
+                        src="assets/img/characters/{{ item.data.img }}"
+                        class="character-img fluidimg"
+                        alt=""
+                        width="600"
+                        height="600"
+                        loading="lazy"
+                        decosing="async" />
+                    </div>
+                    <div class="character-info">
+                      <h3 class="character-name">{{ item.data.name }} {{ item.data.surname }}</h3>
+                      <p class="character-cast">{{ item.data.actor }}</p>
+                    </div>
+                  </a>
+                </article>
+              </li>
+            
+            {% if loop.last %}</ul>{% endif %}
+              
           {% endfor %}
           
-          <ul class="grid grid-2cols-sm grid-3cols-md grid-4cols-lg">
+          {# <ul class="grid grid-2cols-sm grid-3cols-md grid-4cols-lg">
             <li>
               <article class="character">
                 <a
@@ -559,7 +579,8 @@
                 </a>
               </article>
             </li>
-          </ul>
+          </ul> #}
+          
         </div>
       </div>
       <div class="section">
