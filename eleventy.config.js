@@ -1,8 +1,11 @@
+import {characters} from "./src/_11ty/collections/characters.js";
+import {seasons} from "./src/_11ty/collections/seasons.js";
+
 export default function (eleventyConfig) {
   // Collections
-  eleventyConfig.addCollection("characters", function (collection) {
-    return collection.getFilteredByGlob("./src/characters/*.md");
-  });
+  eleventyConfig.addCollection("characters", characters);
+	eleventyConfig.addCollection("seasons", seasons);
+
 
   // avoid processing files with 11ty
   eleventyConfig.ignores.add("./src/assets/**/*");

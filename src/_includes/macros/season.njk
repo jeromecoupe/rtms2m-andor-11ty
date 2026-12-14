@@ -1,0 +1,29 @@
+{% macro season(params) %}
+{% set reversedClass = "" %}
+{% if params.index % 2 == 0 %}
+    {% set reversedClass = "diptych-reverse" %}
+{% endif %}
+
+<div class="section">
+    <div class="wrapper">
+        <div class="diptych diptych-center {{ reversedClass }}">
+            <div class="diptych-media">
+                <img
+                    src="assets/img/seasons/{{ params.img }}"
+                    class="fluidimg"
+                    alt="Cassian Andor and Kino Loy each holding a and wearing the white uniforms of the Narkina 5 prison."
+                    width="1024"
+                    height="1024"
+                    decoding="async"
+                    loading="lazy" />
+            </div>
+            <div class="diptych-text">
+                <p class="diptych-suptitle">{{ params.suptitle }}</p>
+                <h2 class="title2">{{ params.title }}</h2>
+                {{ params.content|safe }}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endmacro %}

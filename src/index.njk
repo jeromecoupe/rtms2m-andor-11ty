@@ -1,5 +1,6 @@
 {# Avec Nunjucks il faut appeller une macro (pas comme un include dans Twig) #}
 {% from "macros/character.njk" import character %}
+{% from "macros/season.njk" import season %}
 
 <!doctype html>
 <html lang="en">
@@ -221,12 +222,25 @@
           </figure>
         </div>
       </div>
-      <div class="section">
+
+      {% for item in collections.seasons %}
+
+
+        {{ season({
+          suptitle: item.data.suptitle,
+          title: item.data.title,
+          img: item.data.img,
+          content: item.content,
+          index: loop.index 
+        }) }}
+      {% endfor %}
+
+      {# <div class="section">
         <div class="wrapper">
           <div class="diptych diptych-center">
             <div class="diptych-media">
               <img
-                src="assets/img/dyptichs/season-one.jpg"
+                src="assets/img/seasons/season-one.jpg"
                 class="fluidimg"
                 alt="Cassian Andor and Kino Loy each holding a and wearing the white uniforms of the Narkina 5 prison."
                 width="1024"
@@ -257,7 +271,7 @@
           <div class="diptych diptych-center diptych-reverse">
             <div class="diptych-media">
               <img
-                src="assets/img/dyptichs/season-two.jpg"
+                src="assets/img/seasons/season-two.jpg"
                 class="fluidimg"
                 alt="Cassian Andor exfiltrating Senator Mon Mothma from the Senate. They both look straight ahead, focused on the exit."
                 width="1024"
@@ -282,7 +296,7 @@
             </div>
           </div>
         </div>
-      </div>
+      </div> #}
       <div class="section">
         <div class="wrapper">
           <h2 class="title3">Favourite characters</h2>
@@ -582,7 +596,7 @@
           <div class="diptych">
             <div class="diptych-media">
               <img
-                src="assets/img/dyptichs/questions-answers.jpg"
+                src="assets/img/questions-answers.jpg"
                 class="fluidimg"
                 alt="Close up on Cassion Andor, looking at us sideways."
                 decoding="async"
