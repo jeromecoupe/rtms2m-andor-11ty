@@ -593,7 +593,23 @@
             <div class="diptych-text">
               <p class="diptych-suptitle">Star Wars trivia</p>
               <h2 class="title2">Andor Q&amp;A</h2>
+
               <div class="accordion">
+                {% for item in qna %}
+                  <details
+                    class="accordion-item"
+                    name="questions-answers"
+                    {{ "open" if loop.first }}>
+                  <summary class="accordion-title">{{ item.question }}</summary>
+                  <div class="accordion-content">
+                    <p>{{ item.answer }}</p>
+                  </div>
+                </details>
+                {% endfor %}
+              </div>
+              
+
+              {# <div class="accordion">
                 <details
                   class="accordion-item"
                   name="questions-answers"
@@ -661,7 +677,8 @@
                     </p>
                   </div>
                 </details>
-              </div>
+              </div> #}
+
             </div>
           </div>
         </div>
