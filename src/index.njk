@@ -74,6 +74,7 @@
             </div>
             <div class="siteheader-mainnav">
               <nav>
+                {# mainnav as data #}
                 {% for item in mainnav %}
                   {% if loop.first %}<ul class="mainnav">{% endif %}
                     <li class="mainnav-item">
@@ -211,8 +212,8 @@
         </div>
       </div>
 
+      {# seasons as collection #}
       {% for item in collections.seasons %}
-
 
         {{ season({
           suptitle: item.data.suptitle,
@@ -223,74 +224,12 @@
         }) }}
       {% endfor %}
 
-      {# <div class="section">
-        <div class="wrapper">
-          <div class="diptych diptych-center">
-            <div class="diptych-media">
-              <img
-                src="assets/img/seasons/season-one.jpg"
-                class="fluidimg"
-                alt="Cassian Andor and Kino Loy each holding a and wearing the white uniforms of the Narkina 5 prison."
-                width="1024"
-                height="1024"
-                decoding="async"
-                loading="lazy" />
-            </div>
-            <div class="diptych-text">
-              <p class="diptych-suptitle">Andor Season 1</p>
-              <h2 class="title2">Birth of a Leader</h2>
-              <p>
-                Cassian Andor is a cynical survivor who gets pulled into a
-                growing rebellion, forcing him to choose between staying safe
-                and fighting the Empire.
-              </p>
-              <p>
-                After a deadly encounter with Imperial officers, Cassian is
-                recruited by rebel operative Luthen Rael for a daring heist. As
-                the Empire tightens its grip, Cassian faces an Imperial prison.
-                His journey turns personal survival into resistance.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="section">
-        <div class="wrapper">
-          <div class="diptych diptych-center diptych-reverse">
-            <div class="diptych-media">
-              <img
-                src="assets/img/seasons/season-two.jpg"
-                class="fluidimg"
-                alt="Cassian Andor exfiltrating Senator Mon Mothma from the Senate. They both look straight ahead, focused on the exit."
-                width="1024"
-                height="1024"
-                decoding="async"
-                loading="lazy" />
-            </div>
-            <div class="diptych-text">
-              <p class="diptych-suptitle">Andor Season 2</p>
-              <h2 class="title2">Road to Rebellion</h2>
-              <p>
-                Cassian Andor becomes a key rebel operative while the rebellion
-                evolves into a movement powerful and resourceful enough to
-                challenge the Empire.
-              </p>
-              <p>
-                The resistance against the Empire grows stronger: political
-                leaders risk their careers for the rebellion and, when the
-                Empire brutally massacre the population of a planet for its
-                resources, the rebellion enters a whole new phase.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div> #}
       <div class="section">
         <div class="wrapper">
           <h2 class="title3">Favourite characters</h2>
 
           {% for item in collections.characters %}
-            {% if loop.first %}<ul class="grid grid-2cols-sm grid-3cols-md grid-4cols-lg">{% endif %}
+            {% if loop.first %}<ul class="grid grid-gap grid-2cols-sm grid-3cols-md grid-4cols-lg">{% endif %}
 
               <li>
                 {# 
@@ -681,6 +620,27 @@
 
             </div>
           </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="wrapper">
+          <h2 class="title2 text-center">Viewers comments</h2>
+          {% for item in comments %}
+            {% if loop.first %}<ul class="grid grid-colgap grid-rowgap-md grid-2cols-sm grid-3cols-lg grid-4cols-xl">{% endif %}
+
+            <li>
+              <article class="comment">
+                <div class="comment-content">
+                  <div class="comment-text">
+                    <p>{{ item.body }}</p>
+                  </div>
+                  <p class="comment-author">{{ item.name }}</p>
+                </div>
+              </article>
+            </li>
+
+            {% if loop.last %}</ul>{% endif %}
+          {% endfor %}
         </div>
       </div>
     </main>
