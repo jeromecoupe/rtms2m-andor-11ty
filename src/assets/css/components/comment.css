@@ -1,0 +1,40 @@
+/* ======================================
+=comment
+====================================== */
+
+.comment {
+  --comment-gap: 18px;
+  --comment-icon-size: 36px;
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--comment-gap);
+}
+
+.comment::before {
+  content: "";
+  display: block;
+  inline-size: var(--comment-icon-size);
+  block-size: var(--comment-icon-size);
+  background-image: url(../img/icon-comment.svg);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.comment-text {
+  font-size: var(--fontsize-sm);
+}
+
+.comment-text > p:last-child {
+  margin-block-end: 0;
+}
+
+.comment-author {
+  margin-block-start: 0.5em;
+  margin-block-end: 0;
+
+  font-weight: 500;
+  font-size: var(--fontsize-sm);
+  font-family: var(--fontstack-alt);
+  color: var(--color-txt-primary);
+}

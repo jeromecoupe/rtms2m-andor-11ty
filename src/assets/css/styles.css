@@ -35,6 +35,7 @@
 @import "components/wrapper.css" layer(components);
 @import "components/dyptich.css" layer(components);
 @import "components/accordion.css" layer(components);
+@import "components/comment.css" layer(components);
 
 /* UTILITIES */
 @import "utilities/spacing.css" layer(utilities);

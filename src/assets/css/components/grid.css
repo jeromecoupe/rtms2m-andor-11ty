@@ -3,7 +3,8 @@
 ====================================== */
 
 .grid {
-  --grid-gap: 18px;
+  --grid-column-gap: 0;
+  --grid-row-gap: 0;
   --grid-columns: 1;
 
   list-style: none;
@@ -12,8 +13,43 @@
 
   display: grid;
   grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-  gap: var(--grid-gap);
+  gap: var(--grid-row-gap) var(--grid-column-gap);
 }
+
+/* ======================================
+=gaps
+====================================== */
+
+.grid-colgap {
+  --grid-column-gap: 18px;
+}
+
+.grid-rowgap {
+  --grid-row-gap: 18px;
+}
+
+.grid-gap {
+  --grid-column-gap: 18px;
+  --grid-row-gap: 18px;
+}
+
+/* medium */
+.grid-colgap-md {
+  --grid-column-gap: 30px;
+}
+
+.grid-rowgap-md {
+  --grid-row-gap: 30px;
+}
+
+.grid-gap-md {
+  --grid-column-gap: 30px;
+  --grid-row-gap: 30px;
+}
+
+/* ======================================
+=columns
+====================================== */
 
 .grid-2cols {
   --grid-columns: 2;
