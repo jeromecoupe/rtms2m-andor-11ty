@@ -9,10 +9,10 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0" />
-    <title>Andor fan site - Star Wars and fascism</title>
+    <title>{{ site.metaTitle }}</title>
     <meta
       name="description"
-      content="Andor fan site" />
+      content="{{ site.metaDescription }}" />
     
     <!-- CSS -->
     <link rel="stylesheet" href="/assets/css/styles.css">
@@ -20,16 +20,16 @@
     <!-- Open Graph -->
     <meta
       property="og:title"
-      content="Andor fan site - Star Wars and fascism" />
+      content="{{ site.metaTitle }}" />
     <meta
       property="og:description"
-      content="Andor fan site" />
+      content="{{ site.metaDescription }}" />
     <meta
       property="og:image"
-      content="assets/img/socialmedia.jpg" />
+      content="{{ site.domain }}/{{ site.metaImage }}" />
     <meta
       property="og:url"
-      content="" />
+      content="{{ site.domain }}" />
     <meta
       property="og:type"
       content="website" />
@@ -74,29 +74,17 @@
             </div>
             <div class="siteheader-mainnav">
               <nav>
-                <ul class="mainnav">
-                  <li class="mainnav-item">
-                    <a
-                      class="mainnav-link"
-                      href="#introduction">
-                      Introduction
-                    </a>
-                  </li>
-                  <li class="mainnav-item">
-                    <a
-                      class="mainnav-link"
-                      href="#trailer">
-                      Trailer
-                    </a>
-                  </li>
-                  <li class="mainnav-item">
-                    <a
-                      class="mainnav-link"
-                      href="#characters">
-                      Characters
-                    </a>
-                  </li>
-                </ul>
+                {% for item in mainnav %}
+                  {% if loop.first %}<ul class="mainnav">{% endif %}
+                    <li class="mainnav-item">
+                      <a
+                        class="mainnav-link"
+                        href="{{ item.navUrl }}">
+                        {{ item.navLabel }}
+                      </a>
+                    </li>
+                  {% if loop.last %}</ul>{% endif %}
+                {% endfor %}
               </nav>
             </div>
             <div class="siteheader-social">
@@ -683,7 +671,7 @@
       <div class="wrapper">
         <div class="sitefooter-content">
           <p class="copyright">
-            La Casa production, 2026. All images and videos are the property of
+            La Casa production, {{ site.publicationYear }}. All images and videos are the property of
             Disney+ and the Star Wars franchise.
           </p>
         </div>
