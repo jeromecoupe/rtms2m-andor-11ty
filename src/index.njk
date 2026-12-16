@@ -286,23 +286,30 @@
       </div>
       <div class="section">
         <div class="wrapper">
-          <h2 class="title2 text-center">Viewers' comments</h2>
-          {% for item in comments %}
-            {% if loop.first %}<ul class="grid grid-colgap grid-rowgap-md grid-2cols-sm grid-3cols-lg grid-4cols-xl">{% endif %}
+          <div class="split split-1fr2fr-lg">
+            <div>
+              <h2 class="title2">Latest reviews</h2>
+            </div>
+            <div>
+              {% for item in reviews %}
+                {% if loop.first %}<ul class="grid grid-gap-md grid-2cols-md">{% endif %}
 
-            <li>
-              <article class="comment">
-                <div class="comment-content">
-                  <div class="comment-text">
-                    <p>{{ item.body }}</p>
-                  </div>
-                  <p class="comment-author">{{ item.name }}</p>
-                </div>
-              </article>
-            </li>
+                <li>
+                  <article class="review">
+                    <div class="review-content">
+                      <div class="review-text">
+                        <p>{{ item.body }}</p>
+                      </div>
+                      <p class="review-author">{{ item.name }}</p>
+                    </div>
+                  </article>
+                </li>
 
-            {% if loop.last %}</ul>{% endif %}
-          {% endfor %}
+                {% if loop.last %}</ul>{% endif %}
+              {% endfor %}
+            </div>
+          </div>
+          
         </div>
       </div>
     </main>

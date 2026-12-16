@@ -1,0 +1,39 @@
+/* ======================================
+=split
+====================================== */
+
+.split {
+  --split-gap: 18px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--split-gap);
+}
+
+.split-1fr2fr {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+@media (width >= 500px) {
+  .split-1fr2fr-sm {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+@media (width >= 700px) {
+  .split-1fr2fr-md {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+@media (width >= 1024px) {
+  .split-1fr2fr-lg {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+@media (width >= 1440px) {
+  .split-1fr2fr-xl {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}

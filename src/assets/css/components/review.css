@@ -1,40 +1,35 @@
 /* ======================================
-=comment
+=review
 ====================================== */
 
-.comment {
-  --comment-gap: 18px;
-  --comment-icon-size: 36px;
+.review {
+  --review-gap: 18px;
+  --review-icon-size: 36px;
 
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--comment-gap);
+  gap: var(--review-gap);
 }
 
-.comment::before {
+.review::before {
   content: "";
   display: block;
-  inline-size: var(--comment-icon-size);
-  block-size: var(--comment-icon-size);
-  background-image: url(../img/icon-comment.svg);
+  inline-size: var(--review-icon-size);
+  block-size: var(--review-icon-size);
+  background-image: url(../img/icon-review.svg);
   background-repeat: no-repeat;
   background-size: cover;
 }
 
-.comment-text {
-  font-size: var(--fontsize-sm);
-}
-
-.comment-text > p:last-child {
+.review-text > p:last-child {
   margin-block-end: 0;
 }
 
-.comment-author {
+.review-author {
   margin-block-start: 0.5em;
   margin-block-end: 0;
 
   font-weight: 500;
-  font-size: var(--fontsize-sm);
   font-family: var(--fontstack-alt);
   color: var(--color-txt-primary);
 }
